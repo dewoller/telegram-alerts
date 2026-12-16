@@ -1,6 +1,6 @@
+#!/bin/bash
 # ABOUTME: Installer script that symlinks the alert script and sets up the cron job.
 # ABOUTME: Run with sudo on the target host after cloning the repo.
-#!/bin/bash
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

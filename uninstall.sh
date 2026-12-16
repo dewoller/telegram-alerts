@@ -1,6 +1,6 @@
+#!/bin/bash
 # ABOUTME: Removes the cron job installed by install.sh.
 # ABOUTME: Run with sudo on the target host.
-#!/bin/bash
 set -euo pipefail
 
 if [[ $EUID -ne 0 ]]; then

@@ -1,11 +1,10 @@
+#!/bin/bash
 # ABOUTME: Monitors disk usage on configured paths and sends Telegram alerts
 # ABOUTME: when usage exceeds a configurable threshold percentage.
-#!/bin/bash
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-THRESHOLD="${DISK_THRESHOLD:-90}"
 CONFIG_FILE="${SCRIPT_DIR}/config.env"
 ENV_FILE="${SCRIPT_DIR}/.env"
 
@@ -21,6 +20,9 @@ if [[ -f "$ENV_FILE" ]]; then
   source "$ENV_FILE"
 fi
 
+# Read after config.env so its DISK_THRESHOLD takes effect
+THRESHOLD="${DISK_THRESHOLD:-90}"
+
 if [[ -z "${TELEGRAM_BOT_TOKEN:-}" || -z "${TELEGRAM_CHAT_ID:-}" ]]; then
   echo "Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID." >&2
   echo "Copy .env.example to .env and fill in your credentials." >&2
@@ -32,6 +34,9 @@ CHECK_PATHS=("${CHECK_PATHS[@]:-/}")
 
 alert() {
   local path="$1" usage="$2"
+  # Assigning with local masks a failing $(date -Is) (GNU-only flag), so the
+  # alert still goes out with an empty Time rather than aborting under set -e.
+  # shellcheck disable=SC2155
   local msg="⚠️ Disk usage high
 Path: ${path}
 Usage: ${usage}%
