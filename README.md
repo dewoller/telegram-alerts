@@ -23,3 +23,16 @@ sudo ./uninstall.sh
 ```bash
 ./diskspace_telegram.sh
 ```
+
+## Tests
+
+```bash
+shellcheck *.sh test/*.bats
+bats test/
+```
+
+The tests replace `df` and `curl` with stubs, so they never contact Telegram. CI runs both on every push.
+
+## Licence
+
+MIT
